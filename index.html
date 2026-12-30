@@ -1,0 +1,479 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bibliotheque_SVT_10e_DIALLO_A — Bibliothèque SVT DIALLO A (10ème Année)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- En-tête -->
+  <header class="bg-emerald-950 text-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 py-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-amber-400 text-emerald-950 flex items-center justify-center text-xl font-bold shadow">
+          <i class="fa-solid fa-microscope"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-xl sm:text-2xl font-bold tracking-tight">
+              Bibliothèque SVT <span class="text-amber-400">DIALLO A</span>
+            </h1>
+            <span class="text-xs bg-emerald-800 text-emerald-100 px-2.5 py-0.5 rounded-full border border-emerald-700">
+              10ème Année Commune • Mali (APC)
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-emerald-200 mt-0.5">
+            Bibliotheque_SVT_10e_DIALLO_A — Ressources PDF gratuites et modifiables après téléchargement • Amadou Diallo (DIALLO A)
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs">
+        <span id="resourceCountBadge" class="bg-emerald-900 border border-emerald-700 px-3 py-1.5 rounded-lg font-semibold text-amber-300">
+          0 ressource disponible
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Barre de recherche et filtres par catégorie -->
+  <section class="bg-white border-b border-slate-200 sticky top-0 z-20 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col lg:flex-row gap-3 lg:items-center lg:justify-between">
+      <div class="relative flex-1 max-w-xl">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Rechercher une fiche, un thème (ex. Écologie, Cellule, Mitose, Réflexe)..."
+          class="w-full pl-10 pr-4 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600"
+        />
+      </div>
+
+      <div id="categoryButtons" class="flex flex-wrap gap-2">
+        <!-- Boutons des 4 catégories générés dynamiquement -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenu principal : Colonne Programme APC à gauche + Catalogue à droite -->
+  <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+    <!-- Colonne latérale gauche (4 colonnes) -->
+    <aside class="lg:col-span-4 space-y-5">
+
+      <!-- Bloc Programme 10ème (APC) -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-emerald-950 text-white px-4 py-3 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-book-open text-amber-400"></i>
+            <h2 class="text-sm font-bold tracking-wide uppercase">Programme 10ème (APC)</h2>
+          </div>
+          <span class="text-xs font-bold bg-emerald-800 text-amber-300 px-2.5 py-0.5 rounded-full">
+            73h total
+          </span>
+        </div>
+
+        <div class="p-3 space-y-3 max-h-[560px] overflow-y-auto" id="programAccordion">
+          <!-- Généré dynamiquement à partir du programme officiel de 10ème Année Commune -->
+        </div>
+
+        <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+          <span id="activeThemeLabel" class="text-[11px] font-semibold text-emerald-800 truncate">
+            Tous les thèmes du programme
+          </span>
+          <button
+            type="button"
+            onclick="resetAllFilters()"
+            class="text-[11px] font-bold text-slate-600 hover:text-emerald-900 underline shrink-0 ml-2"
+          >
+            Réinitialiser
+          </button>
+        </div>
+      </div>
+
+      <!-- Encadré Compétences APC (Mali) -->
+      <div class="bg-amber-50 border border-amber-300 rounded-2xl p-4 shadow-sm">
+        <div class="flex items-center gap-2 mb-2.5">
+          <i class="fa-solid fa-award text-amber-600"></i>
+          <h3 class="text-sm font-bold text-slate-900">Compétences APC (Mali)</h3>
+        </div>
+        <ul class="space-y-2 text-xs text-slate-700 leading-relaxed">
+          <li>
+            <strong class="text-emerald-950">C1 :</strong> Résoudre une situation problème.
+          </li>
+          <li>
+            <strong class="text-emerald-950">C2 :</strong> Mettre à profit ses connaissances scientifiques et technologiques.
+          </li>
+          <li>
+            <strong class="text-emerald-950">C3 :</strong> Communiquer à l'aide des langages mathématiques, scientifiques et technologiques.
+          </li>
+        </ul>
+      </div>
+
+    </aside>
+
+    <!-- Zone principale droite (8 colonnes) -->
+    <section class="lg:col-span-8 space-y-5">
+      <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-xs sm:text-sm text-emerald-950 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <strong>Accès libre pour les enseignants :</strong> chaque fichier PDF est téléchargeable gratuitement et modifiable par l'enseignant après téléchargement pour l'adapter à sa classe.
+        </div>
+        <span class="text-xs font-semibold text-emerald-800 shrink-0">
+          Ajout progressif
+        </span>
+      </div>
+
+      <div id="resourcesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Cartes des ressources -->
+      </div>
+
+      <div id="emptyState" class="hidden text-center py-14 bg-white rounded-2xl border border-dashed border-slate-300">
+        <i class="fa-regular fa-folder-open text-3xl text-slate-400 mb-2"></i>
+        <p class="text-sm font-semibold text-slate-700">Aucune ressource publiée pour ce filtre pour le moment.</p>
+        <p class="text-xs text-slate-500 mt-1">Vous pouvez cliquer sur « Réinitialiser » ou ajouter de nouveaux PDF dans le dossier <code>pdfs/</code>.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pied de page -->
+  <footer class="bg-slate-900 text-slate-300 text-xs py-4 mt-10">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>Bibliotheque_SVT_10e_DIALLO_A — Amadou Diallo (DIALLO A)</span>
+      <span>Format PDF gratuit et modifiable pour usage pédagogique enseignant</span>
+    </div>
+  </footer>
+
+  <script>
+    // 1. LES 4 CATÉGORIES RETENUES
+    const CATEGORIES = [
+      { id: "all", label: "Toutes (4 catégories)" },
+      { id: "sequences", label: "Fiches de séquences" },
+      { id: "apprentissage", label: "Fiches d'apprentissage" },
+      { id: "documents", label: "Documents scientifiques" },
+      { id: "evaluations", label: "Sujets (devoirs et compositions), corrigés et grilles d'évaluation" }
+    ];
+
+    // 2. PROGRAMME OFFICIEL DE 10ÈME ANNÉE COMMUNE (CI 1 à CI 5, thèmes et volumes horaires)
+    const PROGRAM_CI = [
+      {
+        ci: "CI 1",
+        title: "Organisation de la biosphère",
+        themes: [
+          { name: "Écologie", hours: "9h" },
+          { name: "La santé de l'Homme liée à son environnement", hours: "6h" }
+        ]
+      },
+      {
+        ci: "CI 2",
+        title: "Cellule, vie cellulaire et tissus",
+        themes: [
+          { name: "Le microscope et la loupe", hours: "4h" },
+          { name: "Organisation de la cellule", hours: "6h" },
+          { name: "Vie cellulaire", hours: "6h" },
+          { name: "Les tissus", hours: "8h" }
+        ]
+      },
+      {
+        ci: "CI 3",
+        title: "Système nerveux",
+        themes: [
+          { name: "Organisation et fonctionnement général du système nerveux chez les vertébrés", hours: "8h" },
+          { name: "Notion de réflexes", hours: "10h" }
+        ]
+      },
+      {
+        ci: "CI 4",
+        title: "Relation de parenté entre les êtres vivants et notion d'évolution",
+        themes: [
+          { name: "Relation de parenté entre les êtres vivants", hours: "8h" },
+          { name: "Notion d'évolution : les preuves de l'évolution", hours: "8h" }
+        ]
+      },
+      {
+        ci: "CI 5",
+        title: "Notion de cycle",
+        themes: [
+          { name: "Notion de cycle de l'eau", hours: "8h" }
+        ]
+      }
+    ];
+
+    // 3. LISTE PROGRESSIVE DES RESSOURCES (ajoutez vos futurs PDF ici au fur et à mesure)
+    const RESOURCES = [
+      {
+        id: "seq-01-ecologie",
+        categoryId: "sequences",
+        categoryLabel: "Fiches de séquences",
+        ci: "CI 1",
+        theme: "Écologie",
+        competencies: ["C1", "C2", "C3"],
+        duration: "09 Heures",
+        title: "Fiche de séquence N°1 — Écologie (10ème Année)",
+        description: "Fiche pédagogique complète destinée aux enseignants : définition de l'écologie, écosystème, facteurs écologiques, chaînes et réseaux alimentaires, adaptation des êtres vivants au milieu.",
+        pdfUrl: "pdfs/sequence_01_ecologie.pdf"
+      }
+, {
+        id: "app-01-ecologie",
+        categoryId: "apprentissage",
+        categoryLabel: "Fiches d'apprentissage",
+        ci: "CI 1",
+        theme: "Écologie",
+        competencies: ["C1", "C2", "C3"],
+        duration: "09 Heures",
+        title: "Fiche d'apprentissage N°1 — Écologie (10ème Année)",
+        description: "Fiches d'activités d'apprentissage (5 séances de 60 min, synthèse générale, évaluation formative et remédiation) sur les milieux de vie, l'écosystème, les facteurs écologiques, les chaînes/réseaux alimentaires et l'adaptation au Mali.",
+        pdfUrl: "pdfs/apprentisage_01_ecologie.pdf"
+      }
+, {
+        id: "seq-02-sante-environnement",
+        categoryId: "sequences",
+        categoryLabel: "Fiches de séquences",
+        ci: "CI 1",
+        theme: "La santé de l'Homme liée à son environnement",
+        competencies: ["C1", "C2", "C3"],
+        duration: "06 Heures",
+        title: "Fiche de séquence N°2 — La santé de l'Homme liée à son environnement (10ème Année)",
+        description: "Séquence complète (4 séances de 60 min, barrières naturelles de défense, VIH/SIDA, projet communautaire et évaluation sommative) avec exemples maliens.",
+        pdfUrl: "pdfs/sequence_02_sante_environnement.pdf"
+      }
+      , {
+        id: "doc-couleur-01-ecologie",
+        categoryId: "documents",
+        categoryLabel: "Documents scientifiques",
+        ci: "CI 1",
+        theme: "Écologie",
+        competencies: ["C2", "C3"],
+        duration: "09 Heures",
+        title: "Documents en couleur N°1 — Écologie (10ème Année)",
+        description: "Planches illustrées en couleur sur la mare, les facteurs écologiques (abiotiques et biotiques), la chaîne/le réseau alimentaire et les adaptations au Mali.",
+        pdfUrl: "pdfs/documents_en_couleur_01_ecologie.pdf"
+      }
+      , {
+        id: "doc-couleur-02-sante",
+        categoryId: "documents",
+        categoryLabel: "Documents scientifiques",
+        ci: "CI 1",
+        theme: "La santé de l'Homme liée à son environnement",
+        competencies: ["C2", "C3"],
+        duration: "06 Heures",
+        title: "Documents en couleur N°2 — Santé de l'Homme et environnement (10ème Année)",
+        description: "Planches illustrées en couleur sur l'environnement physique, les maladies liées à l'environnement au Mali, les défenses de l'organisme et le VIH/SIDA.",
+        pdfUrl: "pdfs/documents_en_couleur_02_sante_environnement.pdf"
+      }
+      , {
+        id: "doc-nb-01-ecologie",
+        categoryId: "documents",
+        categoryLabel: "Documents scientifiques",
+        ci: "CI 1",
+        theme: "Écologie",
+        competencies: ["C2", "C3"],
+        duration: "09 Heures",
+        title: "Documents en noir et blanc N°1 — Écologie (10ème Année)",
+        description: "Version en noir et blanc des documents d'Écologie (écosystème, facteurs écologiques, chaîne/réseau alimentaire et adaptations au Mali) prête pour la reproduction.",
+        pdfUrl: "pdfs/documents_en_noir_blanc_01_ecologie.pdf"
+      }
+      // Exemple pour ajouter plus tard une nouvelle ressource :
+      // , {
+      //   id: "app-01-cellule",
+      //   categoryId: "apprentissage",
+      //   categoryLabel: "Fiches d'apprentissage",
+      //   ci: "CI 2",
+      //   theme: "Organisation de la cellule",
+      //   competencies: ["C1", "C2", "C3"],
+      //   duration: "06 Heures",
+      //   title: "Fiche d'apprentissage — Cellule animale et cellule végétale",
+      //   description: "Observation, comparaison et schématisation des cellules.",
+      //   pdfUrl: "pdfs/apprentissage_01_cellule.pdf"
+      // }
+    ];
+
+    let selectedCategory = "all";
+    let selectedTheme = "";
+    let searchQuery = "";
+
+    function renderCategoryButtons() {
+      const container = document.getElementById("categoryButtons");
+      container.innerHTML = CATEGORIES.map(cat => {
+        const active = selectedCategory === cat.id;
+        return `
+          <button
+            type="button"
+            onclick="setCategory('${cat.id}')"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold transition border ${
+              active
+                ? "bg-emerald-800 text-white border-emerald-800 shadow-sm"
+                : "bg-slate-100 text-slate-700 border-slate-200 hover:bg-emerald-50 hover:text-emerald-900"
+            }"
+          >
+            ${cat.label}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderProgramAccordion() {
+      const container = document.getElementById("programAccordion");
+      container.innerHTML = PROGRAM_CI.map(block => `
+        <div class="border border-slate-200 rounded-xl p-2.5 bg-slate-50/60">
+          <div class="text-xs font-bold text-emerald-950 mb-1.5">
+            ${block.ci} : ${block.title}
+          </div>
+          <div class="space-y-1">
+            ${block.themes.map(t => {
+              const isSelected = selectedTheme.toLowerCase() === t.name.toLowerCase();
+              const safeName = t.name.replace(/'/g, "\\'");
+              return `
+                <button
+                  type="button"
+                  onclick="toggleTheme('${safeName}')"
+                  class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs flex items-center justify-between gap-2 transition ${
+                    isSelected
+                      ? "bg-emerald-800 text-white font-semibold shadow-sm"
+                      : "bg-white text-slate-700 hover:bg-emerald-50 border border-slate-100"
+                  }"
+                >
+                  <span class="leading-snug">${t.name}</span>
+                  <span class="text-[11px] font-bold px-1.5 py-0.5 rounded shrink-0 ${
+                    isSelected ? "bg-emerald-950 text-amber-300" : "bg-slate-100 text-slate-600"
+                  }">
+                    ${t.hours}
+                  </span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      const activeLabel = document.getElementById("activeThemeLabel");
+      activeLabel.textContent = selectedTheme ? `Filtre thème : ${selectedTheme}` : "Tous les thèmes du programme";
+    }
+
+    function setCategory(catId) {
+      selectedCategory = catId;
+      renderCategoryButtons();
+      renderResources();
+    }
+
+    function toggleTheme(themeName) {
+      selectedTheme = selectedTheme.toLowerCase() === themeName.toLowerCase() ? "" : themeName;
+      renderProgramAccordion();
+      renderResources();
+    }
+
+    function resetAllFilters() {
+      selectedCategory = "all";
+      selectedTheme = "";
+      searchQuery = "";
+      document.getElementById("searchInput").value = "";
+      renderCategoryButtons();
+      renderProgramAccordion();
+      renderResources();
+    }
+
+    function renderResources() {
+      const grid = document.getElementById("resourcesGrid");
+      const emptyState = document.getElementById("emptyState");
+      const badge = document.getElementById("resourceCountBadge");
+
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = RESOURCES.filter(item => {
+        const matchCat = selectedCategory === "all" || item.categoryId === selectedCategory;
+        const matchTheme = !selectedTheme || item.theme.toLowerCase().includes(selectedTheme.toLowerCase());
+        const matchText =
+          !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.theme.toLowerCase().includes(q) ||
+          item.ci.toLowerCase().includes(q) ||
+          item.description.toLowerCase().includes(q) ||
+          item.categoryLabel.toLowerCase().includes(q);
+        return matchCat && matchTheme && matchText;
+      });
+
+      badge.textContent = `${filtered.length} ressource${filtered.length > 1 ? "s" : ""} disponible${filtered.length > 1 ? "s" : ""}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+      grid.innerHTML = filtered.map(item => `
+        <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between gap-2 flex-wrap mb-2">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900">
+                ${item.categoryLabel}
+              </span>
+              <span class="text-xs text-slate-500 font-medium">
+                <i class="fa-regular fa-clock mr-1"></i>${item.duration}
+              </span>
+            </div>
+
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+              ${item.title}
+            </h2>
+
+            <p class="text-xs font-semibold text-emerald-700 mt-1">
+              ${item.ci} • ${item.theme}
+            </p>
+
+            <div class="flex items-center gap-1.5 mt-2">
+              ${(item.competencies || []).map(c => `
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">
+                  ${c}
+                </span>
+              `).join("")}
+            </div>
+
+            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+              ${item.description}
+            </p>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-3 flex-wrap">
+            <span class="text-xs text-slate-500">
+              <i class="fa-solid fa-file-pdf text-rose-600 mr-1"></i>PDF gratuit &amp; modifiable
+            </span>
+
+            <div class="flex items-center gap-2">
+              <a
+                href="${item.pdfUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-800 hover:bg-slate-200 transition"
+              >
+                Ouvrir le PDF
+              </a>
+              <a
+                href="${item.pdfUrl}"
+                download
+                class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-800 text-white hover:bg-emerald-900 transition shadow-sm"
+              >
+                <i class="fa-solid fa-download mr-1.5"></i>Télécharger
+              </a>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderResources();
+    });
+
+    renderCategoryButtons();
+    renderProgramAccordion();
+    renderResources();
+  </script>
+</body>
+</html>
